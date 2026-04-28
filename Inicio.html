@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Control de Ventas - Reporte Mensual</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <div class="navbar-nav me-auto">
+                <a class="nav-link active" href="#">Rondas</a>
+                <a class="nav-link" href="agregar-vendedores.html">Vendedores</a>
+                <a class="nav-link" href="agregar-territorios.html">Territorios</a>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button class="btn btn-danger btn-sm" onclick="exportarPDF()">
+                    📄 Exportar PDF
+                </button>
+                
+                <button class="btn btn-warning btn-sm" onclick="finalizarRonda()">
+                    🧹 Finalizar Ronda (Reiniciar)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 mb-0">📊 Ventas por Territorio</h2>
+                    <span id="fecha-actual" class="badge bg-secondary p-2"></span>
+                </div>
+                
+                <div id="contenedor">
+                    <div class="text-center mt-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p>Cargando datos de la ronda...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-outline-light btn-sm ms-2" onclick="cerrarSesion()">
+    Cerrar Sesión
+</button>
+
+    <script src="app.js"></script>
+
+    <script>
+        // Pequeño script para mostrar el mes actual en el título
+        const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        const d = new Date();
+        document.getElementById("fecha-actual").innerText = "Mes: " + meses[d.getMonth()] + " " + d.getFullYear();
+    </script>
+
+</body>
+</html>
