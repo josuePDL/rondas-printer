@@ -2,42 +2,82 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Control de Ventas</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Supabase JS Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .login-container {
+            flex: 1; /* Empuja el footer hacia abajo */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        .footer {
+            padding: 20px 0;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
-<body class="bg-light d-flex align-items-center vh-100">
+<body class="bg-light">
 
-    <div class="container">
-        <div class="row justify-content-center">
+    <!-- Contenedor Principal para el Login -->
+    <div class="login-container container">
+        <div class="row justify-content-center w-100">
             <div class="col-md-4">
                 <div class="card shadow border-0">
                     <div class="card-body p-4">
-                        <h3 class="text-center mb-4">🔐 Acceso</h3>
+                        <div class="text-center mb-4">
+                            <span style="font-size: 3rem;">🔐</span>
+                            <h3 class="fw-bold mt-2">Acceso</h3>
+                            <p class="text-muted small">Ingresa tus credenciales para continuar</p>
+                        </div>
                         
                         <form id="loginForm">
                             <div class="mb-3">
-                                <label class="form-label">Correo electrónico</label>
+                                <label class="form-label fw-semibold">Correo electrónico</label>
                                 <input type="email" id="email" class="form-control" required placeholder="admin@correo.com">
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Contraseña</label>
+                                <label class="form-label fw-semibold">Contraseña</label>
                                 <input type="password" id="password" class="form-control" required placeholder="******">
                             </div>
                             
+                            <!-- Mensaje de error dinámico -->
                             <div id="mensajeError" class="alert alert-danger d-none small"></div>
                             
-                            <button type="submit" id="btnLogin" class="btn btn-primary w-100 py-2">
+                            <button type="submit" id="btnLogin" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
                                 Iniciar Sesión
                             </button>
                         </form>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Footer bien posicionado -->
+    <footer class="footer text-center">
+        <div class="container">
+            <hr class="w-25 mx-auto mb-3 opacity-25">
+            <strong>Rondas Printer © 2026</strong> <br>
+            <span class="opacity-75">Desarrollado por Josue Pacheco</span>
+        </div>
+    </footer>
+
+    <!-- Lógica de autenticación -->
     <script src="login.js"></script>
+
 </body>
 </html>
